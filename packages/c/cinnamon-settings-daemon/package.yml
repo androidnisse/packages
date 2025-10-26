@@ -1,0 +1,32 @@
+name       : cinnamon-settings-daemon
+version    : 6.8.5
+release    : 2
+source     :
+    - https://github.com/linuxmint/cinnamon-settings-daemon/archive/refs/tags/6.8.5.tar.gz : d6b766248ed10fdd9d5b362071226ea4c29ec9464dfdd22dac4c2cb61cc47638
+homepage   : https://github.com/linuxmint/cinnamon-settings-daemon
+license    :
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+component  : dekstop.library
+summary    : The settings daemon for the Cinnamon desktop.
+description: |
+    The settings daemon for the Cinnamon desktop.
+builddeps  :
+    - pkgconfig(cinnamon-desktop)
+    - pkgconfig(colord)
+    - pkgconfig(cups)
+    - pkgconfig(cvc)
+    - pkgconfig(lcms2)
+    - pkgconfig(libcanberra-gtk3)
+    - pkgconfig(libgnomekbd)
+    - pkgconfig(libnotify)
+    - pkgconfig(librsvg-2.0)
+    - pkgconfig(libwacom)
+    - pkgconfig(nss)
+    - pkgconfig(upower-glib)
+setup      : |
+    %meson_configure --sysconfdir=/usr/share
+build      : |
+    %ninja_build
+install    : |
+    %ninja_install
