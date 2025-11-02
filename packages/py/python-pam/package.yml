@@ -1,0 +1,23 @@
+name       : python-pam
+version    : 2.1.2
+release    : 2
+source     :
+    - https://files.pythonhosted.org/packages/05/68/d7907e966f33eea983f779e1dca99ac32e896c24b444d0227db86c7bb947/python_pam-2.1.2.tar.gz : 
+        a5661ab65f48fcfd6123711e7abb9745d013ca4c4263e653894630bbf25dfa0b
+homepage   : https://pypi.org/project/python-pam/
+license    : MIT
+component  : programming.python
+summary    : Python PAM module using ctypes.
+description: |
+    Python PAM module using ctypes.
+builddeps  :
+    - python-build
+    - python-installer
+    - python-poetry-core
+    - python-setuptools
+    - python-six
+    - python-wheel
+build      : |
+    %python3_setup
+install    : |
+    %python3_install
