@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=/usr/share/ypkg/schema/schema.json
+name       : mint-themes
+version    : 2.4.9
+release    : 1
+source     :
+    - https://github.com/linuxmint/mint-themes/archive/refs/tags/2.4.9.tar.gz : 735918255869afc4b5cfd4c1fdd28829e789566a6a10daa5b75d8ee12605d5cc
+homepage   : https://github.com/linuxmint/mint-themes
+license    : GPL-3.0-or-later
+component  : desktop.gtk
+summary    : A collection of Mint themes.
+description: |
+    A collection of Mint themes.
+builddeps  :
+    - python-libsass
+rundeps    :
+    - font-ubuntu-ttf
+build      : |
+    %make
+install    : |
+    install -dm00755 $installdir/usr/share/themes
+    cp -r usr/share/themes/* $installdir/usr/share/themes/
